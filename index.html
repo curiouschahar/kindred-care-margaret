@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F7F6EF" />
+    <title>Kindred — Morning care with Margaret</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="preload"
+      href="fonts/newsreader-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <aside
+      hidden
+      id="file-warning"
+      style="padding: 18px; background: #ffeedb; text-align: center"
+    >
+      To enable speech, run <strong>node serve.mjs</strong> in the extracted
+      Kindred folder and open <strong>http://127.0.0.1:8123</strong>. See
+      README.md for the Python alternative.
+    </aside>
+    <script>
+      if (location.protocol === "file:")
+        document.getElementById("file-warning").hidden = false;
+    </script>
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" />Kindred</div>
+      <span class="subtitle">Care practice</span>
+      <div class="actions">
+        <button
+          id="voice"
+          title="Toggle spoken replies"
+          aria-pressed="true"
+          aria-label="Spoken replies"
+        >
+          <i data-icon="sound"></i><span>Voice on</span>
+        </button>
+        <button
+          id="support"
+          aria-label="I need support"
+          title="Stop and get support"
+        >
+          <i data-icon="help"></i><span>I need support</span>
+        </button>
+        <button id="end" class="outline">
+          End session<i data-icon="exit"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="practice">
+        <section id="portrait" aria-label="Fictional resident">
+          <img
+            src="images/morning.jpg"
+            alt="Margaret sits by her window with a cup of tea."
+          />
+          <span class="badge"><i data-icon="sun"></i>Morning care</span>
+          <div class="bio">
+            <h1>Margaret</h1>
+            <div>82 years old<span>•</span>Mild memory loss</div>
+          </div>
+        </section>
+        <section class="studio" aria-label="Practice">
+          <nav aria-label="Session views">
+            <button data-view="now" aria-pressed="true">
+              <i data-icon="bubble"></i>Conversation
+            </button>
+            <button data-view="log" aria-pressed="false">
+              <i data-icon="history"></i>Transcript
+            </button>
+            <button data-view="brief" aria-pressed="false">
+              <i data-icon="book"></i>Brief
+            </button>
+          </nav>
+          <div id="now" class="panel">
+            <div class="dialogue">
+              <div id="previous" hidden>
+                <div><b>You</b><span></span></div>
+                <button
+                  id="edit"
+                  title="Correct or retry this turn"
+                  aria-label="Edit last turn"
+                >
+                  <i data-icon="pencil"></i>
+                </button>
+              </div>
+              <div class="speech">
+                <div class="tag">
+                  <span>Margaret</span><span class="mark">“</span>
+                </div>
+                <blockquote id="quote" aria-live="polite"></blockquote>
+                <button id="play">
+                  <i data-icon="play"></i><span>Play voice</span>
+                </button>
+              </div>
+            </div>
+            <div class="respond">
+              <div class="talk">
+                <div class="wave"></div>
+                <button id="mic" aria-label="Tap to speak">
+                  <i data-icon="mic"></i>
+                </button>
+                <div class="wave"></div>
+              </div>
+              <strong id="caption">Tap to speak</strong>
+              <div id="notice" role="status"></div>
+              <form>
+                <input
+                  placeholder="Or type your reply…"
+                  aria-label="Your reply"
+                  maxlength="400"
+                  autocomplete="off"
+                  required
+                /><button id="send" title="Send reply" aria-label="Send reply">
+                  <i data-icon="up"></i>
+                </button>
+              </form>
+              <button id="cancel" hidden>Cancel recording</button>
+            </div>
+          </div>
+          <section id="log" hidden class="panel">
+            <div class="scroll"></div>
+            <button class="back solid">Back to conversation</button>
+          </section>
+          <section id="brief" hidden class="panel">
+            <div class="scroll">
+              <small>Your role</small>
+              <h2>A morning visit</h2>
+              <p>
+                You’re a student carer visiting Margaret, 82. She has mild
+                memory loss and would rather skip her shower. Take time to find
+                out why. She can choose to wait or decline entirely.
+              </p>
+              <h3>How to practise</h3>
+              <p>
+                Play Margaret’s opening line. Tap the mic, allow access and
+                speak one thought. Pause to send, or tap again to finish. Use
+                the pencil to correct a misheard turn.
+              </p>
+              <p>
+                Choose <strong>End session</strong> for a short review. Use
+                <strong>I need support</strong> to stop at any time and speak to
+                your trainer.
+              </p>
+              <h3>Keep it fictional</h3>
+              <p>
+                Use invented names and details. The local recogniser processes
+                audio in this browser. The app keeps the conversation in memory
+                until you reset or leave. No trainer is contacted automatically.
+              </p>
+            </div>
+            <button class="back solid">Back to conversation</button>
+          </section>
+        </section>
+      </div>
+      <section id="safety" hidden>
+        <div class="safe-icon"><i data-icon="help"></i></div>
+        <small>Practice stopped</small>
+        <h2 tabindex="-1">Take a moment.</h2>
+        <p>
+          You don’t have to continue. Please speak with your trainer now. If
+          you’re in immediate danger, contact local emergency services.
+        </p>
+        <div class="hint">No message has been sent to your trainer.</div>
+        <div class="row">
+          <button id="clear" class="solid">Close &amp; clear session</button
+          ><button id="later" class="outline">View feedback</button>
+        </div>
+      </section>
+      <section id="closed" hidden>
+        <img src="images/tea.jpg" alt="" />
+        <h2 tabindex="-1">Session cleared</h2>
+        <p>
+          Take the time you need. Check in with your trainer before practising
+          again.
+        </p>
+        <button class="solid reset">Start a new session</button>
+      </section>
+      <section id="review" hidden>
+        <div class="heading">
+          <div>
+            <small>Morning care &nbsp; / &nbsp; Reflection</small>
+            <h2 tabindex="-1">Your session with Margaret</h2>
+            <p id="outcome"></p>
+          </div>
+          <img src="images/tea.jpg" alt="" />
+        </div>
+        <div id="cards"></div>
+        <div class="bottom">
+          <div id="redo">
+            <div>
+              <small>Try a different approach</small>
+              <p></p>
+            </div>
+            <button class="outline" id="rewind">
+              <i data-icon="undo"></i>Rewind turn
+            </button>
+          </div>
+          <button class="solid reset">
+            New session<i data-icon="right"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span><i data-icon="lock"></i>On-device speech</span
+      ><span>Fictional scenario &nbsp; · &nbsp; Use made-up details only</span>
+    </footer>
+    <noscript>Enable JavaScript to practise.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

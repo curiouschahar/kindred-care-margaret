@@ -1,0 +1,5 @@
+asr/vosk.js -text -diff linguist-vendored
+asr/small.tar.gz binary
+*.mp3 binary
+*.mp4 binary
+*.woff2 binary
